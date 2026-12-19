@@ -7,6 +7,7 @@
 int digit_to_alpha(vector_t *v, wchar_t *word)
 {
     if (v == NULL || word == NULL) {
+	    ERR("v or word are null");
         return -1;
     }
 

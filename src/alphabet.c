@@ -16,3 +16,17 @@ const size_t RU_VOW_SIZE = SIZE(RU_VOWELS) - 1;
 
 const wchar_t SPECIAL_SIGNS[] = {L'@', L'$', L'#', L'№', L'%', L'^', L'*', L'_', L'-'};
 const size_t SPECIAL_SIGNS_SIZE = SIZE(SPECIAL_SIGNS);
+
+int is_word_char(wchar_t c)
+{
+    if (c == L'\0')
+        return 0;
+    return (c >= L'0' && c <= L'9') || (c >= L'a' && c <= L'z') || (c >= L'A' && c <= L'Z') ||
+           (c >= L'а' && c <= L'я') || (c >= L'А' && c <= L'Я') || c == L'ё' || c == L'Ё' ||
+           wcschr(L"@$#№%^*_-", c) != NULL;
+}
+
+int is_terminator(wchar_t wc)
+{
+    return wc == L'.' || wc == L'!' || wc == L'?';
+}

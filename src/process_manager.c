@@ -92,31 +92,29 @@ static int task_sort_by_first_word()
 // 4
 static int task_digit_replacer(void)
 {
-    wchar_t *split = calloc(BUFFER_SIZE, sizeof(wchar_t));
-    if (split == NULL) {
-        ERR("failed to allocate");
-        return -1;
-    }
+	int ret = -1;
+	dsen_t *split = NULL;
+	vector_t *v = NULL;
+	split = read_until_newline();
+	if(split == NULL){
+		ERR("failed to read text from stdin")
+		goto cleanup;
+	}
+	v = read_text();
+	if (v == NULL) {
+		ERR("failed to read buffer stdin");
+		goto cleanup;
+	}
+	if(digit_to_alpha(v, split->base.data) == -1) {
+		goto cleanup;
+	}
 
-    wint_t wc;
-    size_t i = 0;
-    while ((wc = fgetwc(stdin)) != WEOF && wc != L'\n') {
-        if (i + 1 < BUFFER_SIZE)
-            split[i++] = (wchar_t)wc;
-    }
-    split[i] = L'\0';
-
-    vector_t *v = read_text();
-    if (v == NULL) {
-        ERR("failed to read buffer stdin");
-        return -1;
-    }
-    digit_to_alpha(v, split);
-    print_v(v);
-
-    free(split);
-    delete_vector(v);
-    return 0;
+	print_v(v);
+	ret = 0;
+cleanup:
+	delete_dsen(split);
+	delete_vector(v);
+	return ret;
 }
 
 // 5
@@ -127,7 +125,7 @@ static int task_count_and_ss(void)
         ERR("failed to read buffer stdin");
         return -1;
     }
-    word_entry_list *list = word_list_init();
+    word_entry_list *list = create_word_list();
 
     if (list == NULL) {
         ERR("failed to initialize word list");
@@ -136,12 +134,12 @@ static int task_count_and_ss(void)
     }
 
     for (size_t i = 0; i < v->size; i++) {
-        if (e_read_sentence(v->elements[i].data, i, list) == -1) {
+        if (le_read_sentence(v->elements[i].data, i, list) == -1) {
             ERR("failed to read a sentence");
         }
     }
-    e_list_sort_by_f_letter(list);
-    print_entry_list(list);
+    le_sort_fl(list);
+    print_le(list);
 
     free_word_list(list);
     delete_vector(v);

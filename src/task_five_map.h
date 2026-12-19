@@ -17,15 +17,16 @@ typedef struct {
     size_t cap;
 } word_entry_list;
 
+// word_entry_t
 word_entry_t *create_word_entry(wchar_t *v);
+int e_push_back_idx(word_entry_t *e, int idx);
 
-int e_push_back(word_entry_t *e, int idx);
-int e_read_sentence(wchar_t *s, int idx, word_entry_list *l);
 
+// word_entry_list
+word_entry_list *create_word_list(void);
 void free_word_list(word_entry_list *l);
-
-word_entry_list *word_list_init(void);
-void print_entry_list(word_entry_list *ens);
-void e_list_sort_by_f_letter(word_entry_list *l);
+void le_sort_fl(word_entry_list *l);
+int le_read_sentence(wchar_t *s, int idx, word_entry_list *l);
+void print_le(word_entry_list *ens);
 
 #endif // STORE_UTIL_H

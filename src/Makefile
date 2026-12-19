@@ -20,4 +20,7 @@ run: cw
 clean:
 	rm -f *.o cw debug *.txt
 
-.PHONY: all clean run debug
+test: cw
+	./run.sh
+
+.PHONY: all clean run debug test
